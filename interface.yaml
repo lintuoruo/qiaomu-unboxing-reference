@@ -1,0 +1,32 @@
+interface:
+  display_name: "开箱分镜视觉参考整理"
+  short_description: "将模糊的静态开箱需求整理为搜索策略、构图结论与生图提示词骨架"
+  default_prompt: "使用 $qiaomu-unboxing-reference 整理我的静态开箱分镜视觉需求。仅当主要交付物是静态开箱流程图、静态画面分镜、参考整理或生图提示词骨架时使用；不要因为出现‘分镜’二字就触发。视频分镜、运镜、剪辑节奏、配音稿和完整拍摄脚本不适用。请识别已知结构与待确认信息，生成固定格式的动作地图、搜索方案、参考筛选结论和图像生成提示词骨架。开启机制不明确时必须标记待确认，不得猜测。不要联网搜索，不要生成图片，也不要设计包装结构。"
+  examples:
+    - "把这个文创礼盒的模糊开箱需求整理成三步静态分镜参考方案。"
+    - "分析这些开箱参考图分别适合哪一步，并提炼构图和手势。"
+    - "为左右对开的礼盒整理搜索词和后续生图提示词骨架。"
+    - "我只知道想做高级礼盒开箱流程图，请先整理待确认信息。"
+compatibility:
+  canonical_format: "agent-skills"
+  activation:
+    mode: "manual"
+    paths: []
+  execution:
+    context: "inline"
+    shell: "none"
+  trust:
+    source_tier: "local"
+    remote_inline_execution: "forbid"
+    generated_public_claims: "evidence-bound"
+  permissions:
+    network: "none"
+    file_write: "none"
+    subprocess: "none"
+    interactive: "none"
+gates:
+  scaffold:
+    - "SKILL.md frontmatter"
+    - "natural trigger examples"
+    - "fixed output structure"
+    - "clear exclusions"
